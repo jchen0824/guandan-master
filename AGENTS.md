@@ -45,6 +45,7 @@ npm run test:levels       # Texas Hold'em and mahjong: each computer player leve
 - Check a commit message without committing: `npm run check:commits -- "fix(ui): keep the hand on screen"`.
 - Releasing is a maintainer step, described in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not change `version` in `package.json` unless the task is a release. The version and build date reach the UI through `import.meta.env.VITE_APP_VERSION` and `VITE_BUILD_DATE`, set in `vite.config.ts` and read in `src/ui/buildInfo.ts`.
 - Deploying is a maintainer step: `vercel deploy --prod --yes` from the repo root. Vercel is not connected to the GitHub repo, so merging does not deploy.
+- Web Analytics (page views, no cookies) is on for the Vercel project. `src/analytics.ts` loads its script only when `VITE_ANALYTICS` is `"true"`, which `vite.config.ts` sets only in a build made on Vercel (`VERCEL=1`), because `/_vercel/insights/script.js` exists only there. A local build, the dev server and the browser tests load nothing, and `e2e/game.spec.ts` checks that.
 
 ## Skills
 

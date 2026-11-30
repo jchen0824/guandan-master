@@ -27,6 +27,15 @@ test.afterEach(() => {
   expect(errors, "errors in the browser console").toEqual([])
 })
 
+test("a build made off Vercel asks for no analytics script", async ({ page }) => {
+  const asked: string[] = []
+  page.on("request", (request) => {
+    if (request.url().includes("/_vercel/insights")) asked.push(request.url())
+  })
+  await openGame(page)
+  expect(asked, "Web Analytics exists only on Vercel; here the request would fail").toEqual([])
+})
+
 test("a fresh deal fits the screen", async ({ page }) => {
   await openGame(page)
   expect((await screen(page)).cards).toBe(27)

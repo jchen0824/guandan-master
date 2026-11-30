@@ -17,7 +17,7 @@ The game itself is in Chinese.
 - A coach that describes the position, gives hints and comments on each play, and can be hidden
 - A card counter, suit filter, straight-flush finder, and manual piles you can reorder (理牌)
 - A review of all four starting hands and the play log after each hand
-- Progress is saved in the browser. No account, no server
+- Progress is saved in the browser. No account, no server. The live site counts page views with Vercel Web Analytics, which sets no cookies
 - Works in desktop and phone browsers, upright or landscape
 - A switch between a 2D (flat) and a 3D table
 - Texas Hold'em: a six-seat or nine-seat no-limit table, picked on the home page or in 设置, with 10/20 blinds and practice chips. The nine-seat table adds three positions: 枪口+1, 枪口+2 and 劫位 (the hijack). The coach shows your win rate, the pot odds and its advice. After the flop it also shows the working a player can do at the table: what you hold, which cards would help, and the 2-and-4 rule estimate. It grades each of your decisions when the hand ends. It can be turned off, and the computer players have three levels. A player who runs out of chips is out, as in a real game, and the table ends when you are out or the last one left. The table is saved in the browser after every move, so coming back carries on where you left: a hand left halfway resumes with the same cards, not a new deal; 设置 has a button to start over
