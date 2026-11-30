@@ -12,6 +12,8 @@ export default defineConfig({
   define: {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(version),
     'import.meta.env.VITE_BUILD_DATE': JSON.stringify(buildDate),
+    // Vercel sets VERCEL=1 in its builds. Web Analytics is served only by Vercel, so no other build turns it on.
+    'import.meta.env.VITE_ANALYTICS': JSON.stringify(String(process.env.VERCEL === '1')),
   },
   test: {
     // Engine tests run in Node. A UI test opts in with `// @vitest-environment jsdom` on its first line.

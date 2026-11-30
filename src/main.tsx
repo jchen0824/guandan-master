@@ -6,6 +6,7 @@ import "./index.css"
 import "./holdem.css"
 import "./mahjong.css"
 import { Root } from "./Root"
+import { startAnalytics } from "./analytics"
 
 const root = document.getElementById("root")
 if (!root) throw new Error("index.html has no #root element")
@@ -15,3 +16,5 @@ createRoot(root).render(
     <Root />
   </StrictMode>,
 )
+
+startAnalytics()
